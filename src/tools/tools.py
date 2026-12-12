@@ -3,7 +3,6 @@ import requests
 from dotenv import load_dotenv
 import os
 from tavily import TavilyClient
-from rich import print
 from bs4 import BeautifulSoup
 from readability import Document
 import trafilatura
@@ -30,7 +29,7 @@ def web_search(query: str) -> str:
     return ("\n---------------------------------------------------\n".join(out))
 
 @tool
-def scrape_webpage(url: str) -> str:
+def scrape_url(url: str) -> str:
     """
     Scrape a webpage for information. Returns the text content of the page. Use this tool when you need to find information on a topic that is not already known or when you need to find recent information.
     """
